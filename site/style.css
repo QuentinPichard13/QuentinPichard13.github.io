@@ -1,0 +1,138 @@
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#0a0d18);
+  --ink:light-dark(#0b0d14,#eef0f7);
+  --mute:light-dark(#5a6072,#9aa1b8);
+  --zone:light-dark(#eef2ff,#121831);
+  --line:light-dark(#d9def0,#222a47);
+  --brand:#1240e0;
+  --portfolio:light-dark(#1240e0,#4a6cf7);
+  --benchmark:light-dark(#7a8096,#8a90a6);
+  --link:light-dark(#1240e0,#8fa6ff);
+  --up:light-dark(#0a7a42,#38d68a);
+  --down:light-dark(#c62626,#ff7b7b);
+  --buy:#0a7a42;
+  --sell:#c62626;
+  --etf:#565c70;
+  --focus:#ff8f1f;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
+.scroll{overflow-x:auto}
+.sub{color:var(--mute);margin:0 0 18px;max-width:100ch}
+.error{background:var(--zone);border:1px solid var(--down);border-radius:6px;padding:12px 16px}
+
+header{background:var(--brand);color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;padding:14px 0;flex-wrap:wrap}
+nav b{font-family:"Space Grotesk";font-size:18px}
+nav div{display:flex;gap:4px 18px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:15px;padding:4px 0}
+nav a:hover{text-decoration:underline}
+.hero{padding:34px 0 30px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
+.hero p{margin:14px 0 0;max-width:62ch}
+.hero .notice{font-size:14px;background:rgb(255 255 255/.14);padding:6px 12px;border-radius:4px;width:fit-content}
+.hero .contact{display:flex;gap:10px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #fff;border-radius:6px;background:#fff;color:var(--brand);font-weight:600;text-decoration:none}
+.button.outline{background:none;color:#fff}
+.button:hover{text-decoration:underline}
+.hero .asof{font-size:14px;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;background:rgb(255 255 255/.3);border:1px solid rgb(255 255 255/.3)}
+.kpis div{background:var(--brand);padding:12px 14px}
+.kpis dt{font-size:13px}
+.kpis dd{margin:0;font:600 26px/1.3 "Space Grotesk",sans-serif}
+
+section{padding:36px 0;border-bottom:1px solid var(--line);scroll-margin-top:8px}
+section h2{font-size:30px;margin-bottom:6px}
+section h3{font-size:20px;margin:24px 0 8px}
+
+button,input{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px}
+button{cursor:pointer;padding:0 14px;font-weight:500}
+.controls{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ranges{display:flex;gap:6px;flex-wrap:wrap}
+.ranges button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.from{display:flex;align-items:center;gap:8px;font-size:15px}
+.from input{padding:0 10px}
+
+.chartbox{background:var(--zone);padding:16px;border-radius:6px}
+.readout{display:flex;flex-wrap:wrap;gap:0 28px;align-items:baseline}
+.readout .big{font:500 40px/1.3 "Space Grotesk",sans-serif}
+.readout .side{font-size:18px;font-weight:600}
+.readout .meta{color:var(--mute);font-size:14px;width:100%}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}
+#chart{display:block;width:100%;height:440px;margin-top:8px;touch-action:pan-y;cursor:crosshair}
+#chart text{font:12px Inter,sans-serif;fill:var(--mute)}
+#chart .marker .side{font-weight:700;font-size:11px;fill:#fff}
+#chart .marker .label{font-weight:600;fill:var(--ink)}
+.legend{display:flex;gap:6px 20px;font-size:14px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.key{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.key.portfolio{background:var(--portfolio)}.key.benchmark{background:var(--benchmark)}
+#chart:focus:not(:focus-visible){outline:none}
+.plot{position:relative}
+.tip{position:absolute;z-index:1;width:max-content;max-width:min(260px,100%);padding:10px 14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 16px rgb(0 0 0/.18);font-size:14px;line-height:1.45;pointer-events:none}
+.tip b{display:block;font-size:15px}
+.tip div+div{margin-top:8px}
+.tip span{display:block}
+.tip.list{display:grid;grid-template-columns:auto auto auto;gap:4px 14px;max-width:100%}
+.tip.list div{display:contents}
+.tip.list b{font-size:14px}
+.tip.list span{text-align:right;font-variant-numeric:tabular-nums}
+details{margin:14px 0}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+#monthly{max-width:640px;margin-bottom:12px}
+th{text-align:left;color:var(--mute);font-size:13px;border-bottom:2px solid var(--ink);padding:8px}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-weight:600;font-size:12px;padding:2px 8px;border-radius:3px;color:#fff}
+.tag.buy{background:var(--buy)}.tag.sell{background:var(--sell)}.tag.etf{background:var(--etf)}
+
+.bars{display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:15px}
+.bars i{display:block;height:14px;background:var(--portfolio);border-radius:0 4px 4px 0}
+.bars i.rest{background:var(--benchmark)}
+.bars.profit div{grid-template-columns:minmax(0,190px) minmax(0,1fr) 60px 80px}
+.bars div.head{color:var(--mute);font-size:13px;font-weight:600;text-align:right}
+.bars b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+.exposure{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 40px}
+.exposure .bars div{grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));grid-auto-flow:dense;gap:18px}
+.card{background:var(--zone);border-radius:6px;padding:20px}
+.card h3{font-size:22px;margin:0}
+.card .when{color:var(--mute);font-size:14px;margin:6px 0 12px}
+.card h4{margin:14px 0 4px;font-size:14px;color:var(--link)}
+.card p{margin:0;font-size:15px}
+.card{display:flex;flex-direction:column;scroll-margin-top:12px}
+.card.open{grid-column:1/-1}
+.card .teaser{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.card .text{columns:30rem;column-gap:48px}
+.card .text>*{margin:0 0 12px;font-size:16px;line-height:1.6}
+.card .text h4{margin:18px 0 6px;font:600 18px/1.3 "Space Grotesk",sans-serif;break-after:avoid}
+.card .text h4:first-child{margin-top:0}
+.card .text li{margin-bottom:6px;break-inside:avoid}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:16px}
+.actions .button{border-color:var(--brand);background:var(--brand);color:#fff;font-size:15px}
+
+footer{padding-block:30px 50px;color:var(--mute);font-size:14px}
+
+@media(max-width:800px){.hero{grid-template-columns:1fr}#chart{height:400px}.readout .big{font-size:32px}}
+@media(max-width:600px){
+  .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .scroll{position:relative}
+  .stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  .stack td{display:grid;grid-template-columns:8em 1fr;border:0;padding:3px 0;text-align:left}
+  .stack td::before{content:attr(data-label);color:var(--mute)}
+  .bars div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 56px}
+  .bars.profit div{grid-template-columns:minmax(0,110px) minmax(0,1fr) 50px 68px}
+}

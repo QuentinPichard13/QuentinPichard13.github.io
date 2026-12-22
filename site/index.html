@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Q. — Model Portfolio</title>
+<meta name="description" content="A personal model equity portfolio run on a notional CHF 100,000 and measured against the MSCI World, after fees, FX and taxes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="start.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <b>Q. — Model Portfolio</b>
+      <div><a href="#holdings">Opening weights</a><a href="#rules">Rules</a></div>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>My portfolio in the real world</h1>
+        <p>I’m Quentin Pichard, an equity analyst in Lausanne. I run this model portfolio to practise the job of a fund manager, from choosing the stocks to living with the results. It starts on 22 December 2026 with a notional CHF 100,000, counts fees, currency conversion and taxes, and is measured against the MSCI World.</p>
+        <p class="notice">Model portfolio, not investment advice.</p>
+        <p class="contact"><a class="button" id="email" hidden>Contact Quentin Pichard</a> <a class="button outline" href="https://www.linkedin.com/in/quentin-pichard-suisse/" rel="me noopener" target="_blank">LinkedIn</a></p>
+      </div>
+      <div>
+        <dl class="kpis"><div><dt>Starting value (CHF)</dt><dd>100,000</dd></div><div><dt>Start date</dt><dd>22 Dec 2026</dd></div><div><dt>Single stocks</dt><dd>8 of ~20</dd></div><div><dt>Benchmark</dt><dd>MSCI World</dd></div></dl>
+        <p class="asof">The performance starts after this first close.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="holdings">
+    <h2>Opening weights</h2>
+    <p class="sub">The portfolio opens at the closing prices of 22 December 2026. These are the target weights. The performance, the trade log and the investment cases will appear here once those prices are known.</p>
+    <div class="bars" id="alloc"></div>
+  </section>
+
+  <section id="rules">
+    <h2>Rules</h2>
+    <ul>
+      <li>Long only, no leverage, no derivatives. Listed stocks plus one MSCI World ETF.</li>
+      <li>Costs follow the Interactive Brokers fee grid, plus currency conversion, transaction taxes and dividend withholding tax.</li>
+      <li>Performance is time-weighted, in CHF. The portfolio starts on 22 December 2026.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">Model portfolio for demonstration purposes. Not investment advice, not an offer or a recommendation to buy or sell any security. Past performance does not predict future returns. I may hold the securities shown.</footer>
+</body>
+</html>
