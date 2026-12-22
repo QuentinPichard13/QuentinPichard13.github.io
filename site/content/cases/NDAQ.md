@@ -1,6 +1,6 @@
 ## Why I own it
 
-I opened the portfolio with Nasdaq, Inc. on 21 December 2026 at USD 112.27. My reasoning is simple. I thought the short-term valuation was too low, and I wanted to be exposed to the US markets. The mood is not great at the moment, but I see this as a long-term bet.
+I opened the portfolio with Nasdaq, Inc. on 14 September 2026 at USD 91.57. My reasoning is simple. I thought the short-term valuation was too low, and I wanted to be exposed to the US markets. The mood is not great at the moment, but I see this as a long-term bet.
 
 I should add that this is the company called Nasdaq, which runs the exchange. It is easy to confuse it with the index.
 

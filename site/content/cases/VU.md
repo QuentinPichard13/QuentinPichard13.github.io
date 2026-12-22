@@ -1,6 +1,6 @@
 ## Why I own it
 
-I bought VusionGroup on 21 December 2026 at EUR 163.70. I have seen its electronic labels in shops with my own eyes, and once you have noticed them you understand how big the need is. Almost everything on a shelf has a price tag that somebody has to change by hand. Clothes are the main exception, because they would need a different kind of label.
+I bought VusionGroup on 13 November 2026 at EUR 150.00. I have seen its electronic labels in shops with my own eyes, and once you have noticed them you understand how big the need is. Almost everything on a shelf has a price tag that somebody has to change by hand. Clothes are the main exception, because they would need a different kind of label.
 
 I also see real potential in advertising inside the shop. A screen on the shelf can change its message during the day, right where the customer is choosing what to buy.
 
@@ -10,7 +10,7 @@ Vusion makes the labels and the software that runs them. About 612 million of it
 
 The market worries about what happens now that the big Walmart roll-out in the US is ending. I understand the worry, but the orders tell a different story. They reached €462m in the third quarter, a record for that time of year, with new contracts in Germany and at Walmart Canada.
 
-In November the company presented its plan for 2030, with a target of €3bn in revenue. I take it as an ambition and I will judge it on the orders.
+A few days after I bought, the company presented its plan for 2030, with a target of €3bn in revenue. I take it as an ambition and I will judge it on the orders.
 
 ## What could go wrong
 
