@@ -1,18 +1,78 @@
 name: Update and publish the site
 
 on:
+  schedule:
+    # Once a day, after the evening closes: Tuesday to Saturday, 05:30 UTC.
+    - cron: "30 5 * * 2-6"
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
 
 permissions:
   contents: read
 
 concurrency:
   group: site-${{ github.ref }}
+  # A new push to a pull request replaces the run in progress. Publishing is never cut off.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  test:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r pipeline/requirements.txt pytest
+      - run: python -m pytest pipeline/tests -k "not excel"
+      - run: node --test site-tests/*.test.mjs
+
+  # Compares the calculation with the Excel formulas, computed by LibreOffice. It runs
+  # on its own because installing LibreOffice can stall, which must not hold up the site.
+  excel:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r pipeline/requirements.txt pytest
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-calc
+      - run: python -m pytest pipeline/tests -k excel
+
+  # Prices are fetched by the daily run only, never on a push.
+  update:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r pipeline/requirements.txt
+      - run: python pipeline/update.py register/trade_register.xlsx --out site/data
+      - name: Commit the new close
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily close"
+          git pull --rebase origin main
+          git push
+
+  # If the update fails, nothing is published and the last valid data stays online.
   publish:
+    needs: [test, update]
+    if: always() && github.ref == 'refs/heads/main' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     permissions:
       actions: read

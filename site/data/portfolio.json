@@ -1,0 +1,260 @@
+{
+ "as_of": "2026-12-21",
+ "benchmark": "MSCI World (iShares Core MSCI World UCITS ETF, in CHF, after 0.20% TER)",
+ "series": [
+  [
+   "2026-12-21",
+   99.8989,
+   100.0
+  ]
+ ],
+ "holdings": {
+  "SWDA": {
+   "name": "MSCI World ETF",
+   "currency": "USD",
+   "country": "Global",
+   "sector": "MSCI World ETF",
+   "bps": 4872,
+   "price_date": "2026-12-21",
+   "return_pct": -0.05
+  },
+  "NDAQ": {
+   "name": "Nasdaq, Inc.",
+   "currency": "USD",
+   "country": "US",
+   "sector": "Financials",
+   "bps": 2006,
+   "price_date": "2026-12-21",
+   "return_pct": -0.01
+  },
+  "RBI": {
+   "name": "Raiffeisen Bank International",
+   "currency": "EUR",
+   "country": "AT",
+   "sector": "Financials",
+   "bps": 401,
+   "price_date": "2026-12-21",
+   "return_pct": -0.12
+  },
+  "NEX": {
+   "name": "Nexans",
+   "currency": "EUR",
+   "country": "FR",
+   "sector": "Industrials",
+   "bps": 405,
+   "price_date": "2026-12-21",
+   "return_pct": -0.52
+  },
+  "FBK": {
+   "name": "FinecoBank",
+   "currency": "EUR",
+   "country": "IT",
+   "sector": "Financials",
+   "bps": 400,
+   "price_date": "2026-12-21",
+   "return_pct": -0.32
+  },
+  "VU": {
+   "name": "VusionGroup",
+   "currency": "EUR",
+   "country": "FR",
+   "sector": "Information Technology",
+   "bps": 395,
+   "price_date": "2026-12-21",
+   "return_pct": -0.52
+  },
+  "ASTS": {
+   "name": "AST SpaceMobile",
+   "currency": "USD",
+   "country": "US",
+   "sector": "Communication Services",
+   "bps": 601,
+   "price_date": "2026-12-21",
+   "return_pct": -0.05
+  },
+  "DEZ": {
+   "name": "DEUTZ AG",
+   "currency": "EUR",
+   "country": "DE",
+   "sector": "Industrials",
+   "bps": 500,
+   "price_date": "2026-12-21",
+   "return_pct": -0.1
+  },
+  "BEAN": {
+   "name": "Belimo",
+   "currency": "CHF",
+   "country": "CH",
+   "sector": "Industrials",
+   "bps": 409,
+   "price_date": "2026-12-21",
+   "return_pct": -0.12
+  },
+  "CASH": {
+   "name": "Cash",
+   "currency": "CHF",
+   "country": "Cash",
+   "sector": "Cash",
+   "bps": 11,
+   "price_date": "2026-12-21"
+  }
+ },
+ "exposure": {
+  "sector": {
+   "MSCI World ETF": 4872,
+   "Financials": 2807,
+   "Industrials": 1314,
+   "Communication Services": 601,
+   "Information Technology": 395,
+   "Cash": 11
+  },
+  "country": {
+   "Global": 4872,
+   "US": 2607,
+   "FR": 800,
+   "DE": 500,
+   "CH": 409,
+   "AT": 401,
+   "IT": 400,
+   "Cash": 11
+  },
+  "currency": {
+   "USD": 7479,
+   "EUR": 2101,
+   "CHF": 420
+  }
+ },
+ "launch": {
+  "date": "2026-12-21",
+  "ticker": "SWDA",
+  "currency": "USD",
+  "price": 139.72,
+  "price_date": "2026-12-21",
+  "bps": 4867,
+  "costs_chf": 26.33,
+  "return_pct": -0.05
+ },
+ "trades": [
+  {
+   "id": "T0002",
+   "date": "2026-12-21",
+   "side": "BUY",
+   "ticker": "NDAQ",
+   "name": "Nasdaq, Inc.",
+   "currency": "USD",
+   "price": 112.27,
+   "price_source": "register",
+   "bps": 2004,
+   "costs_chf": 2.89,
+   "etf_units": 0,
+   "note": "Closing price of the day",
+   "return_pct": -0.01
+  },
+  {
+   "id": "T0003",
+   "date": "2026-12-21",
+   "side": "BUY",
+   "ticker": "RBI",
+   "name": "Raiffeisen Bank International",
+   "currency": "EUR",
+   "price": 59.95,
+   "price_source": "register",
+   "bps": 400,
+   "costs_chf": 4.78,
+   "etf_units": 0,
+   "note": "Closing price of the day",
+   "return_pct": -0.12
+  },
+  {
+   "id": "T0004",
+   "date": "2026-12-21",
+   "side": "BUY",
+   "ticker": "NEX",
+   "name": "Nexans",
+   "currency": "EUR",
+   "price": 101.3,
+   "price_source": "register",
+   "bps": 404,
+   "costs_chf": 20.95,
+   "etf_units": 0,
+   "note": "Closing price of the day",
+   "return_pct": -0.52
+  },
+  {
+   "id": "T0005",
+   "date": "2026-12-21",
+   "side": "BUY",
+   "ticker": "FBK",
+   "name": "FinecoBank",
+   "currency": "EUR",
+   "price": 21.35,
+   "price_source": "register",
+   "bps": 400,
+   "costs_chf": 12.78,
+   "etf_units": 0,
+   "note": "Closing price of the day",
+   "return_pct": -0.32
+  },
+  {
+   "id": "T0006",
+   "date": "2026-12-21",
+   "side": "BUY",
+   "ticker": "VU",
+   "name": "VusionGroup",
+   "currency": "EUR",
+   "price": 163.7,
+   "price_source": "register",
+   "bps": 395,
+   "costs_chf": 20.58,
+   "etf_units": 0,
+   "note": "Closing price of the day",
+   "return_pct": -0.52
+  },
+  {
+   "id": "T0007",
+   "date": "2026-12-21",
+   "side": "BUY",
+   "ticker": "ASTS",
+   "name": "AST SpaceMobile",
+   "currency": "USD",
+   "price": 32.83,
+   "price_source": "register",
+   "bps": 600,
+   "costs_chf": 2.91,
+   "etf_units": 0,
+   "note": "Closing price of the day",
+   "return_pct": -0.05
+  },
+  {
+   "id": "T0008",
+   "date": "2026-12-21",
+   "side": "BUY",
+   "ticker": "DEZ",
+   "name": "DEUTZ AG",
+   "currency": "EUR",
+   "price": 9.255,
+   "price_source": "register",
+   "bps": 500,
+   "costs_chf": 4.78,
+   "etf_units": 0,
+   "note": "Closing price of the day",
+   "return_pct": -0.1
+  },
+  {
+   "id": "T0009",
+   "date": "2026-12-21",
+   "side": "BUY",
+   "ticker": "BEAN",
+   "name": "Belimo",
+   "currency": "CHF",
+   "price": 817.5,
+   "price_source": "register",
+   "bps": 409,
+   "costs_chf": 5.0,
+   "etf_units": 0,
+   "note": "Closing price of the day",
+   "return_pct": -0.12
+  }
+ ],
+ "corrections": []
+}

@@ -9,35 +9,80 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script type="module" src="start.js"></script>
+<script type="module" src="app.js"></script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <nav aria-label="Sections">
       <b>Q. — Model Portfolio</b>
-      <div><a href="#holdings">Opening weights</a><a href="#rules">Rules</a></div>
+      <div><a href="#performance">Performance</a><a href="#holdings">Holdings</a><a href="#trades">Trades</a><a href="#cases">Investment cases</a><a href="#rules">Rules</a></div>
     </nav>
     <div class="hero">
       <div>
         <h1>My portfolio in the real world</h1>
-        <p>I’m Quentin Pichard, an equity analyst in Lausanne. I run this model portfolio to practise the job of a fund manager, from choosing the stocks to living with the results. It starts on 22 December 2026 with a notional CHF 100,000, counts fees, currency conversion and taxes, and is measured against the MSCI World.</p>
+        <p>I’m Quentin Pichard, an equity analyst in Lausanne. I run this model portfolio to practise the job of a fund manager, from choosing the stocks to living with the results. It starts on 21 December 2026 with a notional CHF 100,000, counts fees, currency conversion and taxes, and is measured against the MSCI World.</p>
         <p class="notice">Model portfolio, not investment advice.</p>
         <p class="contact"><a class="button" id="email" hidden>Contact Quentin Pichard</a> <a class="button outline" href="https://www.linkedin.com/in/quentin-pichard-suisse/" rel="me noopener" target="_blank">LinkedIn</a></p>
       </div>
       <div>
-        <dl class="kpis"><div><dt>Starting value (CHF)</dt><dd>100,000</dd></div><div><dt>Start date</dt><dd>22 Dec 2026</dd></div><div><dt>Single stocks</dt><dd>8 of ~20</dd></div><div><dt>Benchmark</dt><dd>MSCI World</dd></div></dl>
-        <p class="asof">The performance starts after this first close.</p>
+        <dl class="kpis" id="kpis"></dl>
+        <p class="asof" id="asof"></p>
       </div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+  <noscript><p class="error">This page needs JavaScript to draw the chart. The daily figures are also available as a <a href="data/nav.csv">CSV file</a>.</p></noscript>
+  <p class="error" id="load-error" role="alert" hidden></p>
+
+  <section id="performance">
+    <h2>Performance vs MSCI World</h2>
+    <p class="sub">Daily, at the previous close, in CHF, after all costs. Hover to read a day, or a label to see the entry price; click a day to measure performance since then.</p>
+    <div class="controls">
+      <div class="ranges" id="ranges" role="group" aria-label="Period"></div>
+      <label class="from">Measure from <input type="date" id="from"></label>
+      <button type="button" class="plain" id="clear" hidden>Clear start date</button>
+    </div>
+    <div class="chartbox">
+      <div class="readout" id="readout"></div>
+      <div class="plot">
+      <svg id="chart" tabindex="0" role="img" aria-label="Portfolio and MSCI World performance. Use the left and right arrow keys to read a day, Enter to measure from it."></svg>
+      <div class="tip" id="tip" role="status" hidden></div>
+      </div>
+      <div class="legend">
+        <span><i class="key portfolio"></i>Portfolio</span>
+        <span><i class="key benchmark"></i>MSCI World ETF in CHF</span>
+        <span><span class="tag buy">B</span> buy</span>
+        <span><span class="tag sell">S</span> sell</span>
+      </div>
+    </div>
+    <details>
+      <summary>Monthly returns</summary>
+      <div class="scroll"><table id="monthly"><thead><tr><th>Month</th><th class="n">Portfolio</th><th class="n">MSCI World</th><th class="n">Difference</th></tr></thead><tbody></tbody></table></div>
+      <p class="sub">All daily values: <a href="data/nav.csv" download>CSV file</a>.</p>
+    </details>
+    <p class="sub">The benchmark is the iShares Core MSCI World UCITS ETF converted to CHF, after its 0.20% annual fee, because no free licensed daily source of the index itself was found. It is also the fund held in the portfolio.</p>
+  </section>
+
   <section id="holdings">
-    <h2>Opening weights</h2>
-    <p class="sub">The portfolio opens at the closing prices of 22 December 2026. These are the target weights. The performance, the trade log and the investment cases will appear here once those prices are known.</p>
-    <div class="bars" id="alloc"></div>
+    <h2>Holdings</h2>
+    <p class="sub">Weight in the portfolio. The MSCI World ETF holds everything not yet invested in single stocks. Profit is since purchase, in CHF, after costs and with net dividends.</p>
+    <div class="bars profit" id="alloc"></div>
+    <div class="exposure" id="exposure"></div>
+  </section>
+
+  <section id="trades">
+    <h2>Trade log</h2>
+    <p class="sub">The portfolio opens on 21 December 2026 with eight stocks and the MSCI World ETF. After that, every buy is funded by selling the MSCI World ETF for the same amount; every sale goes back into it. 100 bps is 1% of the portfolio. Profit is in CHF, after costs and with net dividends: up to the last close for a buy, on the shares sold for a sale.</p>
+    <div class="scroll"><table class="stack" id="tradelog"><thead><tr><th>Date</th><th>Side</th><th>Stock</th><th class="n">Size (bps)</th><th class="n">Price</th><th class="n">Costs (CHF)</th><th class="n">Profit</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="cases">
+    <h2>Investment cases</h2>
+    <p class="sub">A one-page summary of each position. The full case and the valuation model are available on request.</p>
+    <div class="cards" id="caselist"></div>
   </section>
 
   <section id="rules">
@@ -45,7 +90,7 @@
     <ul>
       <li>Long only, no leverage, no derivatives. Listed stocks plus one MSCI World ETF.</li>
       <li>Costs follow the Interactive Brokers fee grid, plus currency conversion, transaction taxes and dividend withholding tax.</li>
-      <li>Performance is time-weighted, in CHF. The portfolio starts on 22 December 2026.</li>
+      <li>Performance is time-weighted, in CHF. The portfolio starts on 21 December 2026.</li>
     </ul>
   </section>
 </main>
