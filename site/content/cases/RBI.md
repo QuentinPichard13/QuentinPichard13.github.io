@@ -1,6 +1,6 @@
 ## Why I own it
 
-I bought Raiffeisen Bank International on 21 December 2026 at EUR 59.95. When people hear the name, they think of Russia. I bought it for everything else, because this is a large and profitable network of banks across Central and Eastern Europe, and I think Russia hides how much it is improving.
+Raiffeisen Bank International has been in the portfolio since the first day, 14 September 2026, at EUR 63.65. When people hear the name, they think of Russia. I bought it for everything else, because this is a large and profitable network of banks across Central and Eastern Europe, and I think Russia hides how much it is improving.
 
 ## The business
 
@@ -18,6 +18,6 @@ I will look closely at 2027, because the 2026 result includes a one-off gain lin
 
 ## Why this size
 
-I started at 400 bps, my usual size. Russia is a political risk that no model can really capture, so I do not want this one position to decide my year.
+I started at 402 bps, my usual size. Russia is a political risk that no model can really capture, so I do not want this one position to decide my year.
 
 *Sources are RBI's 2025 results, its first-quarter 2026 report, its nine-month 2026 results and Vienna closing prices.*

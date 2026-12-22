@@ -1,6 +1,6 @@
 ## Why I own it
 
-I bought Belimo on 21 December 2026 at CHF 817.50, about 15% below its June high. During that same period the company was growing faster than before, so I felt I was getting a very good business at a better price than a few months earlier.
+I bought Belimo on 15 December 2026 at CHF 764.50, about 21% below its June high. During that same period the company was growing faster than before, so I felt I was getting a very good business at a better price than a few months earlier.
 
 ## The business
 
@@ -18,6 +18,6 @@ I will know more on 18 January 2027 with the full-year sales, and above all on 1
 
 ## Why this size
 
-I put 409 bps into Belimo, close to my usual starting size. The quality is high and there is very little debt, but I did not go further because so much of the growth depends on one market. I would like to hear what the company says in March first.
+I put 371 bps into Belimo, close to my usual starting size. The quality is high and there is very little debt, but I did not go further because so much of the growth depends on one market. I would like to hear what the company says in March first.
 
 *Sources are Belimo's 2025 annual report, its half-year 2026 report and presentation, a Siemens press release and SIX closing prices.*

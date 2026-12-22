@@ -1,6 +1,6 @@
 ## Why I own it
 
-I bought FinecoBank on 21 December 2026 at EUR 21.35. In the nine-month results it published in November, clients, revenue and profit were all growing, and costs were growing more slowly. That is what I look for in a good company.
+I bought FinecoBank on 5 November 2026 at EUR 22.73, the day it published its nine-month results. Clients, revenue and profit were all growing, and costs were growing more slowly. That is what I look for in a good company.
 
 ## The business
 
@@ -18,6 +18,6 @@ The company publishes its inflows every month, so it is easy to follow, and it w
 
 ## Why this size
 
-I started at 400 bps, my usual size. I like the quality of the business, but I already own Nasdaq, which also depends partly on the mood of the markets, and I do not want too much of the same risk.
+I started at 401 bps, my usual size. I like the quality of the business, but I already own Nasdaq, which also depends partly on the mood of the markets, and I do not want too much of the same risk.
 
 *Sources are FinecoBank's nine-month results of 5 November 2026, its 2026-29 plan of March 2026 and Borsa Italiana closing prices.*

@@ -1,6 +1,6 @@
 ## Why I own it
 
-I bought Nexans on 21 December 2026 at EUR 101.30, about 40% below the high of May. The world is going to use more electricity, and that electricity has to travel through cables. Nexans has sold other activities to concentrate on exactly that.
+I bought Nexans on 19 October 2026 at EUR 122.10. The world is going to use more electricity, and that electricity has to travel through cables. Nexans has sold other activities to concentrate on exactly that. So far the shares have gone against me, and I prefer to say it openly.
 
 ## The business
 
@@ -8,7 +8,7 @@ Nexans is a French company that makes cables of every size, from the ones laid u
 
 I think the market still sees a cyclical company with one difficult project. I see a group that has become much more focused, and that raised its own guidance in July.
 
-In October it reported organic growth of 9% for the third quarter. Networks and buildings did very well, while the large projects fell by 4%. The guidance was confirmed and the shares still went down, so the market clearly wants to see more.
+A few days after I bought, it reported organic growth of 9% for the third quarter. Networks and buildings did very well, while the large projects fell by 4%. The guidance was confirmed and the shares still went down, so the market clearly wants to see more.
 
 ## What could go wrong
 
@@ -18,6 +18,6 @@ The next important date is 24 February 2027, with the full-year results. I would
 
 ## Why this size
 
-I started at 404 bps, my usual size. Large projects slip and construction goes in cycles, so I want to see the margins improve before I add.
+I started at 402 bps, my usual size. Large projects slip and construction goes in cycles, so I want to see the margins improve before I add.
 
 *Sources are Nexans' half-year results of 29 July 2026, its nine-month information of 22 October 2026 and Euronext closing prices.*

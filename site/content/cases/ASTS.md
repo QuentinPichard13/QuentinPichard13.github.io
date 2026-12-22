@@ -1,6 +1,6 @@
 ## Why I own it
 
-I bought AST SpaceMobile on 21 December 2026 at USD 32.83, when the shares had lost about 75% since May. It is the boldest idea in the portfolio. I spent a long time on this market before buying, and I accept that it can go very well or very badly.
+I bought AST SpaceMobile on 18 November 2026 at USD 25.49, when the shares had lost about 80% since May. It is the boldest idea in the portfolio. I spent a long time on this market before buying, and I accept that it can go very well or very badly.
 
 ## The business
 

@@ -1,6 +1,6 @@
 ## Why I own it
 
-I bought DEUTZ on 21 December 2026 at EUR 9.26. A month earlier, a short seller's report had sent the shares down about 17% in one day. I have read the report carefully, and I came away thinking the fall was not justified. The shares are now back to about where they were before it.
+I bought DEUTZ on 19 November 2026 at EUR 7.73, one day after a short seller's report sent the shares down about 17%. I have read the report carefully, and I came away thinking the fall was not justified.
 
 The report blames the company for something it had not spelled out about FFG, the defence business it has just bought. But the market already knew there was an open question there. On 5 November, management had said that a local partner owns 45% of one subsidiary, FFG Industries. We also knew that some details of the integration were still open, including how profits would be shared. In my opinion the report makes those uncertainties look bigger than they are, as short sellers often do, and nothing in it changes the investment story for me. DEUTZ rejected its main conclusions on 19 November. I trust this company and I believe it is honest.
 
@@ -18,6 +18,6 @@ I may be wrong about the report, and I will check that against the published acc
 
 ## Why this size
 
-I put 500 bps into DEUTZ, a bit more than I usually start with, because I trust the company and the report did not change my mind. I will wait for the first full accounts with FFG before adding.
+I put 500 bps into DEUTZ, a bit more than I usually start with, because I thought the fall gave me a good price. I will wait for the first full accounts with FFG before adding.
 
 *Sources are DEUTZ's nine-month 2026 statement and call, its FFG presentation of July 2026, its statement of 19 November 2026, the Ningi Research report of 18 November 2026 and Xetra closing prices.*
