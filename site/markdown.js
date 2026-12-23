@@ -33,6 +33,34 @@ export function parse(source) {
   return blocks;
 }
 
+/** Splits a file into sections, one for each line that starts with a single "#". */
+export function splitSections(source) {
+  return source.replace(/<!--[\s\S]*?-->/g, '').split(/^#[ \t]+/m).slice(1).map(part => {
+    const [title, ...lines] = part.split(/\r?\n/);
+    return { title: plain(title.trim()), body: lines.join('\n').trim() };
+  });
+}
+
+/**
+ * Takes the "Thesis tracker" heading and its list out of a case. Each item starts
+ * with "On track:" or "To watch:". Anything else is treated as "To watch".
+ */
+export function takeTracker(blocks) {
+  const start = blocks.findIndex(b => b.type === 'heading' && /^thesis tracker$/i.test(b.text));
+  if (start < 0) return { blocks, tracker: null };
+  const next = blocks.findIndex((b, i) => i > start && b.type === 'heading');
+  const end = next < 0 ? blocks.length : next;
+  const own = blocks.slice(start + 1, end);
+  const items = own.flatMap(b => b.items ?? []).map(item => {
+    const [, status, text] = /^(on track|to watch)\s*:\s*(.*)$/i.exec(plain(item)) ?? [null, 'to watch', item];
+    return { status: /on track/i.test(status) ? 'On track' : 'To watch', text: text.charAt(0).toUpperCase() + text.slice(1) };
+  });
+  return {
+    blocks: [...blocks.slice(0, start), ...blocks.slice(end)],
+    tracker: items.length ? { items, note: own.find(b => b.type === 'paragraph')?.text ?? '' } : null,
+  };
+}
+
 /** Bold, italic and web links. Everything is inserted as text, never as HTML. */
 function inline(text) {
   const nodes = [];

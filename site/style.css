@@ -13,6 +13,7 @@
   --link:light-dark(#1240e0,#8fa6ff);
   --up:light-dark(#0a7a42,#38d68a);
   --down:light-dark(#c62626,#ff7b7b);
+  --watch:light-dark(#8a5300,#f0b45c);
   --buy:#0a7a42;
   --sell:#c62626;
   --etf:#565c70;
@@ -36,6 +37,8 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;p
 nav b{font-family:"Space Grotesk";font-size:18px}
 nav div{display:flex;gap:4px 18px;flex-wrap:wrap}
 nav a{color:#fff;text-decoration:none;font-size:15px;padding:4px 0}
+nav .home{font:600 18px "Space Grotesk",sans-serif}
+nav [aria-current]{text-decoration:underline;text-underline-offset:4px}
 nav a:hover{text-decoration:underline}
 .hero{padding:34px 0 30px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(32px,5vw,50px);text-wrap:balance}
@@ -46,6 +49,7 @@ nav a:hover{text-decoration:underline}
 .button.outline{background:none;color:#fff}
 .button:hover{text-decoration:underline}
 .hero .asof{font-size:14px;margin-top:10px}
+.hero.page{display:block}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;background:rgb(255 255 255/.3);border:1px solid rgb(255 255 255/.3)}
 .kpis div{background:var(--brand);padding:12px 14px}
 .kpis dt{font-size:13px}
@@ -90,7 +94,8 @@ details{margin:14px 0}
 summary{cursor:pointer;font-weight:600;padding:8px 0}
 
 table{width:100%;border-collapse:collapse;font-size:15px}
-#monthly{max-width:640px;margin-bottom:12px}
+#monthly,#risktable{max-width:640px;margin-bottom:12px}
+td small{display:block;color:var(--mute);font-size:13px;white-space:normal}
 th{text-align:left;color:var(--mute);font-size:13px;border-bottom:2px solid var(--ink);padding:8px}
 td{padding:9px 8px;border-bottom:1px solid var(--line)}
 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -104,6 +109,9 @@ td{padding:9px 8px;border-bottom:1px solid var(--line)}
 .bars.profit div{grid-template-columns:minmax(0,190px) minmax(0,1fr) 60px 80px}
 .bars div.head{color:var(--mute);font-size:13px;font-weight:600;text-align:right}
 .bars b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+.bars.signed div{grid-template-columns:minmax(0,190px) minmax(0,1fr) 84px}
+.bars.signed i.gain{margin-left:50%}
+.bars.signed i.loss{margin-left:auto;margin-right:50%;background:var(--down);border-radius:4px 0 0 4px}
 .exposure{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 40px}
 .exposure .bars div{grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px}
 
@@ -121,6 +129,17 @@ td{padding:9px 8px;border-bottom:1px solid var(--line)}
 .card .text h4{margin:18px 0 6px;font:600 18px/1.3 "Space Grotesk",sans-serif;break-after:avoid}
 .card .text h4:first-child{margin-top:0}
 .card .text li{margin-bottom:6px;break-inside:avoid}
+.tracker{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.card .tracker h4{margin:0 0 8px}
+.tracker ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.tracker li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start}
+.tracker small{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+.status{font-weight:600;font-size:12px;line-height:20px;text-align:center;border:1px solid;border-radius:3px}
+.status.ok{color:var(--up)}.status.watch{color:var(--watch)}
+#followedlist .card>*+*{margin-top:12px}
+.prose>*{max-width:70ch}
+.prose h4{font:600 20px/1.3 "Space Grotesk",sans-serif;margin:28px 0 8px}
+.prose .figures{font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:16px}
 .actions .button{border-color:var(--brand);background:var(--brand);color:#fff;font-size:15px}
 
@@ -135,4 +154,5 @@ footer{padding-block:30px 50px;color:var(--mute);font-size:14px}
   .stack td::before{content:attr(data-label);color:var(--mute)}
   .bars div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 56px}
   .bars.profit div{grid-template-columns:minmax(0,110px) minmax(0,1fr) 50px 68px}
+  .bars.signed div{grid-template-columns:minmax(0,112px) minmax(0,1fr) 76px}
 }

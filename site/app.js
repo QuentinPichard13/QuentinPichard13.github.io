@@ -1,6 +1,8 @@
 import { createChart } from './chart.js';
 import { change, el, formatDate, percent, points } from './dom.js';
-import { parse, plain, render } from './markdown.js';
+import { parse, plain, render, splitSections, takeTracker } from './markdown.js';
+import { loadText, showPageLinks } from './content.js';
+import { beta, drawdown, monthlyReturns, volatility } from './stats.js';
 
 const TARGET_STOCKS = 20;
 const NOT_STOCKS = ['MSCI World ETF', 'Cash'];
@@ -28,16 +30,8 @@ function showSummary(days, stocks) {
 }
 
 function showMonths(days) {
-  const months = new Map();
-  for (const day of days) months.set(day.date.slice(0, 7), day);
-  let previous = { portfolio: 100, benchmark: 100 };
-  const rows = [...months].map(([month, end]) => {
-    const portfolio = change(end.portfolio, previous.portfolio), benchmark = change(end.benchmark, previous.benchmark);
-    previous = end;
-    const name = new Date(`${month}-01`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-    return el('tr', {}, el('td', { textContent: name }),
-      ...[percent(portfolio), percent(benchmark), points(portfolio - benchmark)].map(text => el('td', { class: 'n', textContent: text })));
-  });
+  const rows = monthlyReturns(days).map(({ name, portfolio, benchmark }) => el('tr', {}, el('td', { textContent: name }),
+    ...[percent(portfolio), percent(benchmark), points(portfolio - benchmark)].map(text => el('td', { class: 'n', textContent: text }))));
   rows.at(-1).firstChild.textContent += ' (to date)';
   byId('monthly').tBodies[0].append(...rows.reverse());
 }
@@ -74,6 +68,33 @@ function showHoldings(holdings) {
     byId('exposure').append(el('div', {}, el('h3', { textContent: title }), el('div', { class: 'bars' }, ...bars(group(key), isStock))));
 }
 
+function showRisk(days, contribution, names) {
+  const [portfolio, benchmark] = ['portfolio', 'benchmark'].map(key => days.map(d => d[key]));
+  const fall = series => {
+    const { depth, from, to } = drawdown(series);
+    return el('span', {}, percent(depth), el('small', { textContent: depth ? `${formatDate(days[from].date)} to ${formatDate(days[to].date)}` : '' }));
+  };
+  const rows = [
+    ['Volatility (annualised)', ...[portfolio, benchmark].map(series => `${volatility(series).toFixed(1)}%`)],
+    ['Worst fall (max drawdown)', fall(portfolio), fall(benchmark)],
+    ['Beta vs MSCI World', beta(portfolio, benchmark).toFixed(2), '1.00'],
+  ];
+  byId('risktable').tBodies[0].append(...rows.map(([label, ...cells]) =>
+    el('tr', {}, el('td', { textContent: label }), ...cells.map(content => el('td', { class: 'n' }, content)))));
+
+  // Absent from the data until the first daily run that calculates it.
+  if (!contribution) return;
+  const lines = Object.entries(contribution.since_start).sort((a, b) => b[1] - a[1]);
+  const largest = Math.max(...lines.map(([, value]) => Math.abs(value))) || 1;
+  byId('contributions').append(...lines.map(([ticker, value]) => {
+    const bar = el('i', { class: value < 0 ? 'loss' : 'gain' });
+    bar.style.width = `${Math.abs(value) / largest * 50}%`;
+    return el('div', {}, el('span', { textContent: names.get(ticker) ?? ticker }), el('span', {}, bar),
+      el('b', { class: value < 0 ? 'down' : 'up', textContent: points(value) }));
+  }));
+  byId('contribution').hidden = false;
+}
+
 function showTrades(launch, trades) {
   const table = byId('tradelog');
   const labels = [...table.tHead.rows[0].cells].map(cell => cell.textContent);
@@ -92,9 +113,13 @@ function showTrades(launch, trades) {
   }));
 }
 
-async function loadCase(ticker) {
-  const response = await fetch(`content/cases/${encodeURIComponent(ticker)}.md`, { cache: 'no-cache' });
-  return response.ok ? parse(await response.text()) : [];
+const loadCase = async ticker => parse(await loadText(`cases/${encodeURIComponent(ticker)}`));
+
+function trackerBox({ items, note }) {
+  return el('div', { class: 'tracker' }, el('h4', { textContent: 'Thesis tracker' }),
+    el('ul', {}, ...items.map(({ status, text }) => el('li', {},
+      el('span', { class: `status ${status === 'On track' ? 'ok' : 'watch'}`, textContent: status }), el('span', { textContent: plain(text) })))),
+    note ? el('small', { textContent: plain(note) }) : '');
 }
 
 function mailTo(subject, body = '') {
@@ -103,7 +128,8 @@ function mailTo(subject, body = '') {
   return `mailto:${address}?subject=${encodeURIComponent(subject)}${body && `&body=${encodeURIComponent(body)}`}`;
 }
 
-function caseCard(ticker, name, own, held, blocks) {
+function caseCard(ticker, name, own, held, source) {
+  const { blocks, tracker } = takeTracker(source);
   const start = own[0], state = held ? 'Open' : `Closed ${formatDate(own.at(-1).date)}`;
   const request = el('a', {
     class: 'button',
@@ -133,7 +159,7 @@ function caseCard(ticker, name, own, held, blocks) {
     // The card moves when it takes the full width: keep it in view.
     card.scrollIntoView({ block: open ? 'start' : 'nearest' });
   });
-  card.append(teaser, text, el('div', { class: 'actions' }, toggle, request));
+  card.append(teaser, text, tracker ? trackerBox(tracker) : '', el('div', { class: 'actions' }, toggle, request));
   return card;
 }
 
@@ -142,6 +168,13 @@ async function showCases(trades, holdings) {
   const texts = await Promise.all(names.map(([ticker]) => loadCase(ticker)));
   byId('caselist').append(...names.map(([ticker, name], i) =>
     caseCard(ticker, name, trades.filter(t => t.ticker === ticker), holdings[ticker], texts[i])));
+}
+
+async function showFollowed() {
+  const sections = splitSections(await loadText('followed'));
+  byId('followedlist').append(...sections.map(({ title, body }) =>
+    el('article', { class: 'card' }, el('h3', { textContent: title }), ...render(parse(body)))));
+  byId('followed').hidden = !sections.length;
 }
 
 byId('email').href = mailTo('Your model portfolio');
@@ -155,8 +188,9 @@ try {
   createChart(days, data.launch, data.trades);
   showMonths(days);
   showHoldings(holdings);
+  showRisk(days, data.contribution, new Map([[data.launch.ticker, 'MSCI World ETF'], ...data.trades.map(t => [t.ticker, t.name])]));
   showTrades(data.launch, data.trades);
-  await showCases(data.trades, data.holdings);
+  await Promise.all([showCases(data.trades, data.holdings), showFollowed(), showPageLinks()]);
 } catch (error) {
   console.error(error);
   byId('load-error').textContent = 'The portfolio data could not be loaded. Please reload the page.';

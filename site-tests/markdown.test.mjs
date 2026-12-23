@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parse, plain } from '../site/markdown.js';
+import { parse, plain, splitSections, takeTracker } from '../site/markdown.js';
 
 test('headings, wrapped paragraphs and lists', () => {
   assert.deepEqual(parse('## Business\nFirst line\nsecond line\n\nNext.\n\n- one\n- two\n  more\n\n1. a\n2. b'), [
@@ -27,4 +27,18 @@ test('a bold or negative number at the start of a line is not a bullet', () => {
 
 test('plain text drops the marks', () => {
   assert.equal(plain('**A** and [b](https://x.ch)'), 'A and b');
+});
+
+test('a file is split at each single #', () => {
+  assert.deepEqual(splitSections('<!-- # note -->\n# January 2027\n## What moved\nText\n\n# December 2026\nOlder'), [
+    { title: 'January 2027', body: '## What moved\nText' }, { title: 'December 2026', body: 'Older' }]);
+  assert.deepEqual(splitSections('<!-- Nothing yet. -->\n'), []);
+});
+
+test('the thesis tracker is taken out of the case', () => {
+  const { blocks, tracker } = takeTracker(parse('Intro\n\n## Thesis tracker\n- On track: sales up\n- To watch: **debt**\n- no status\n\nReviewed today\n\n## Why this size\nSmall'));
+  assert.deepEqual(blocks.map(b => b.text), ['Intro', 'Why this size', 'Small']);
+  assert.deepEqual(tracker, { note: 'Reviewed today', items: [
+    { status: 'On track', text: 'Sales up' }, { status: 'To watch', text: 'Debt' }, { status: 'To watch', text: 'No status' }] });
+  assert.equal(takeTracker(parse('Only a case')).tracker, null);
 });

@@ -30,6 +30,7 @@ class Lookup:
 class Result:
     days: list = field(default_factory=list)      # one dict per valuation day
     holdings: dict = field(default_factory=dict)  # ticker -> closing state
+    gains: list = field(default_factory=list)     # per valuation day, ticker -> gain in CHF since the start
     trades: list = field(default_factory=list)
     launch: dict = field(default_factory=dict)    # the opening ETF purchase
     warnings: list = field(default_factory=list)
@@ -247,6 +248,9 @@ def compute(register, prices, fx):
             "portfolio": round(nav / register.start_nav * 100, 4),
             "benchmark": round(benchmark / base * 100, 4),
             "etf_weight": round(values.get(etf, 0) / nav, 6), "cash_weight": round(cash / nav, 6)})
+        # The ETF takes the rest: its own gain, the cost of switching in and out of it, and cash.
+        gains = {t: values.get(t, 0) + sum(lot["received"] - lot["paid"] for lot in held) for t, held in lots.items()}
+        out.gains.append({etf: nav - register.start_nav - sum(gains.values()), **gains})
         previous = day
 
     # In CHF, after purchase costs, with net dividends. The opening ETF purchase is
