@@ -37,6 +37,28 @@ A paragraph. Leave a blank line between paragraphs.
 ```
 Tables and images are not supported.
 
+### Thesis tracker
+Add this at the end of a case, with two or three lines. It is shown on the card, under the summary. Each line starts with `On track:` or `To watch:`.
+```
+## Thesis tracker
+- On track: sales growth above 20% in 2026
+- To watch: debt below three times EBITDA
+
+Reviewed on 23 December 2026.
+```
+
+## Process, monthly memo, stocks followed but not bought
+Each has one file in `site/content/`. As long as a file has no text, its page or section stays out of the menu and of the site.
+
+| Part | File | Format |
+|---|---|---|
+| Process page | [process.md](https://github.com/QuentinPichard13/QuentinPichard13.github.io/edit/main/site/content/process.md) | Text with `##` headings |
+| Portfolio memo page | [memos.md](https://github.com/QuentinPichard13/QuentinPichard13.github.io/edit/main/site/content/memos.md) | One memo per month, the latest at the top. Each starts with `# December 2026`, then `##` headings. The returns of the month are added automatically |
+| Followed, not bought | [followed.md](https://github.com/QuentinPichard13/QuentinPichard13.github.io/edit/main/site/content/followed.md) | Each company starts with `# Company name`, then the text |
+
+## Risk figures
+Volatility, worst fall and beta are calculated in the page from the daily values. The contribution of each line comes from the daily run, in `contribution` of `site/data/portfolio.json`, since the start and by month.
+
 ## Daily update
 `.github/workflows/site.yml` runs once a day, Tuesday to Saturday at 05:30 UTC. It fetches the previous closes, recalculates the portfolio, saves the result in `site/data/` and publishes the site. If a price or a rate is missing, it stops and the last valid data stays online. A past value that changes is recorded in `site/data/revisions.csv`.
 

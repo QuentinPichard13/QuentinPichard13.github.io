@@ -225,3 +225,23 @@ def test_published_day_survives_a_gap_in_the_history(tmp_path, monkeypatch):
     monkeypatch.setattr(market, "fetch_prices", lambda s, a, b: full)
     update.run(path, out, D[4])
     assert (out / "kept_closes.json").read_text() == "{}\n"
+
+
+def test_contributions_add_up_to_the_return(tmp_path):
+    path = book(tmp_path, [
+        buy(D[0], "BBB", "NASDAQ", "US", "USD", 100, 50, 0.8, M=0),
+        buy(D[1], "AAA", "SIX", "CH", "CHF", 40, 100, 1, M=0),
+        buy(D[2], "BBB", "NASDAQ", "US", "USD", 100, 60, 0.8, kind="SELL", M=0)])
+    prices = {"SWDA": series("SWDA.SW", "USD", [100, 100, 100, 110, 110]),
+              "AAA": series("A", "CHF", [100, 100, 100, 100, 90]), "BBB": series("B", "USD", [50, 60, 60, 1, 1])}
+    out = nav.compute(reg.load(path), prices, flat_fx())
+    # Two of the five days are moved to the next month, to check the split.
+    days = [{**d, "date": day} for d, day in zip(out.days, ["2026-03-27", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02"])]
+    result = update.contributions(days, out.gains, 100_000)
+    total = result["since_start"]
+    # BBB: bought for 4,000 and sold for 4,800, then no longer moves. AAA: 40 shares x -10.
+    assert (total["BBB"], total["AAA"]) == (pytest.approx(0.8), pytest.approx(-0.4))
+    assert sum(total.values()) == pytest.approx(days[-1]["nav_chf"] / 1000 - 100, abs=0.001)
+    march, april = result["months"]["2026-03"], result["months"]["2026-04"]
+    assert (march["BBB"], april["BBB"], march["AAA"]) == (pytest.approx(0.8), 0, 0)
+    assert sum(april.values()) == pytest.approx((days[-1]["nav_chf"] / days[2]["nav_chf"] - 1) * 100, abs=0.001)

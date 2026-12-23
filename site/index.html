@@ -16,7 +16,7 @@
   <div class="wrap">
     <nav aria-label="Sections">
       <b>Q. — Model Portfolio</b>
-      <div><a href="#performance">Performance</a><a href="#holdings">Holdings</a><a href="#trades">Trades</a><a href="#cases">Investment cases</a><a href="#rules">Rules</a></div>
+      <div><a href="#performance">Performance</a><a href="#holdings">Holdings</a><a href="#risk">Risk</a><a href="#trades">Trades</a><a href="#cases">Investment cases</a><a href="process.html" id="nav-process" hidden>Process</a><a href="memos.html" id="nav-memos" hidden>Portfolio memo</a><a href="#rules">Rules</a></div>
     </nav>
     <div class="hero">
       <div>
@@ -74,6 +74,18 @@
     <div class="exposure" id="exposure"></div>
   </section>
 
+  <section id="risk">
+    <h2>Risk</h2>
+    <p class="sub">Since the start date, in CHF, from the daily closes. The history is short, so these figures can still change a lot.</p>
+    <div class="scroll"><table id="risktable"><thead><tr><th>Measure</th><th class="n">Portfolio</th><th class="n">MSCI World</th></tr></thead><tbody></tbody></table></div>
+    <p class="sub">Volatility is the standard deviation of daily returns over a year of 252 days. The worst fall goes from the highest close to the lowest one after it. Beta says how much the portfolio tends to move when the MSCI World ETF moves by 1%. US stocks close a few hours after the ETF in Zurich, so the daily beta is an approximation.</p>
+    <div id="contribution" hidden>
+      <h3>Contribution of each line</h3>
+      <p class="sub">Points of return since the start, after costs and with net dividends. The lines add up to the return of the portfolio, up to rounding. The ETF line includes the cost of selling it to fund the purchases, and the cash.</p>
+      <div class="bars signed" id="contributions"></div>
+    </div>
+  </section>
+
   <section id="trades">
     <h2>Trade log</h2>
     <p class="sub">The portfolio opens with three purchases on 14 September 2026. After that, every buy is funded by selling the MSCI World ETF for the same amount; every sale goes back into it. 100 bps is 1% of the portfolio. Profit is in CHF, after costs and with net dividends: up to the last close for a buy, on the shares sold for a sale.</p>
@@ -84,6 +96,12 @@
     <h2>Investment cases</h2>
     <p class="sub">A one-page summary of each position. The full case and the valuation model are available on request.</p>
     <div class="cards" id="caselist"></div>
+  </section>
+
+  <section id="followed" hidden>
+    <h2>Followed, not bought</h2>
+    <p class="sub">Companies I have looked at and decided not to own for now, and what would change my mind.</p>
+    <div class="cards" id="followedlist"></div>
   </section>
 
   <section id="rules">

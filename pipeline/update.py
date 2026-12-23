@@ -68,6 +68,22 @@ def group(holdings, key):
     return dict(sorted(totals.items(), key=lambda item: -item[1]))
 
 
+def contributions(days, gains, start_nav):
+    """Points of return brought by each line, since the start and for each month.
+
+    No money goes in or out, so the lines add up to the return of the portfolio.
+    """
+    def points(now, before, nav_before):
+        return {t: round((gain - before.get(t, 0)) / nav_before * 100, 4) for t, gain in now.items()}
+
+    ends = {day["date"][:7]: (gain, day["nav_chf"]) for day, gain in zip(days, gains)}
+    months, before, nav_before = {}, {}, start_nav
+    for month, (gain, nav_end) in ends.items():
+        months[month] = points(gain, before, nav_before)
+        before, nav_before = gain, nav_end
+    return {"since_start": points(gains[-1], {}, start_nav), "months": months}
+
+
 def run(register_path, out_dir, today):
     book = reg.load(register_path)
     end = today - timedelta(days=1)  # previous close only
@@ -104,6 +120,7 @@ def run(register_path, out_dir, today):
         "series": [[d["date"], d["portfolio"], d["benchmark"]] for d in result.days],
         "holdings": result.holdings,
         "exposure": {key: group(result.holdings, key) for key in ("sector", "country", "currency")},
+        "contribution": contributions(result.days, result.gains, book.start_nav),
         "launch": result.launch, "trades": result.trades, "corrections": book.corrections}, indent=1))
     return result
 
