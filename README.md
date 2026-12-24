@@ -60,7 +60,7 @@ Each has one file in `site/content/`. As long as a file has no text, its page or
 Volatility, worst fall and beta are calculated in the page from the daily values. The contribution of each line comes from the daily run, in `contribution` of `site/data/portfolio.json`, since the start and by month.
 
 ## Daily update
-`.github/workflows/site.yml` runs once a day, Tuesday to Saturday at 05:30 UTC. It fetches the previous closes, recalculates the portfolio, saves the result in `site/data/` and publishes the site. If a price or a rate is missing, it stops and the last valid data stays online. A past value that changes is recorded in `site/data/revisions.csv`.
+`.github/workflows/site.yml` runs once a day, Tuesday to Saturday at 00:17 UTC. GitHub can start it several hours late. It fetches the previous closes, recalculates the portfolio, saves the result in `site/data/` and publishes the site. If a price or a rate is missing, it stops and the last valid data stays online. A past value that changes is recorded in `site/data/revisions.csv`.
 
 Yahoo sometimes leaves the latest closes out of its history for a few days. They are remembered in `site/data/kept_closes.json` until the history has them.
 
