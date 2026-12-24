@@ -2,8 +2,10 @@ name: Update and publish the site
 
 on:
   schedule:
-    # Once a day, after the evening closes: Tuesday to Saturday, 05:30 UTC.
-    - cron: "30 5 * * 2-6"
+    # Once a day, after the evening closes: Tuesday to Saturday, 00:17 UTC. GitHub can start
+    # it hours late, so it is set early in the night. It must stay after midnight UTC,
+    # because the calculation stops at the day before.
+    - cron: "17 0 * * 2-6"
   workflow_dispatch:
   push:
     branches: [main]
