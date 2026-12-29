@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22",
+ "as_of": "2026-12-23",
  "benchmark": "MSCI World (iShares Core MSCI World UCITS ETF, in CHF, after 0.20% TER)",
  "series": [
   [
@@ -356,6 +356,11 @@
    "2026-12-22",
    108.3639,
    101.1548
+  ],
+  [
+   "2026-12-23",
+   108.8067,
+   101.8719
   ]
  ],
  "holdings": {
@@ -364,81 +369,81 @@
    "currency": "USD",
    "country": "Global",
    "sector": "MSCI World ETF",
-   "bps": 4460,
-   "price_date": "2026-12-22",
-   "return_pct": 1.1
+   "bps": 4474,
+   "price_date": "2026-12-23",
+   "return_pct": 1.82
   },
   "NDAQ": {
    "name": "Nasdaq, Inc.",
    "currency": "USD",
    "country": "US",
    "sector": "Financials",
-   "bps": 2434,
-   "price_date": "2026-12-22",
-   "return_pct": 31.93
+   "bps": 2437,
+   "price_date": "2026-12-23",
+   "return_pct": 32.64
   },
   "RBI": {
    "name": "Raiffeisen Bank International",
    "currency": "EUR",
    "country": "AT",
    "sector": "Financials",
-   "bps": 345,
-   "price_date": "2026-12-22",
-   "return_pct": -7.22
+   "bps": 352,
+   "price_date": "2026-12-23",
+   "return_pct": -4.97
   },
   "NEX": {
    "name": "Nexans",
    "currency": "EUR",
    "country": "FR",
    "sector": "Industrials",
-   "bps": 309,
-   "price_date": "2026-12-22",
-   "return_pct": -18.08
+   "bps": 312,
+   "price_date": "2026-12-23",
+   "return_pct": -17.0
   },
   "FBK": {
    "name": "FinecoBank",
    "currency": "EUR",
    "country": "IT",
    "sector": "Financials",
-   "bps": 364,
-   "price_date": "2026-12-22",
-   "return_pct": -5.37
+   "bps": 367,
+   "price_date": "2026-12-23",
+   "return_pct": -4.25
   },
   "VU": {
    "name": "VusionGroup",
    "currency": "EUR",
    "country": "FR",
    "sector": "Information Technology",
-   "bps": 417,
-   "price_date": "2026-12-22",
-   "return_pct": 7.69
+   "bps": 409,
+   "price_date": "2026-12-23",
+   "return_pct": 6.06
   },
   "ASTS": {
    "name": "AST SpaceMobile",
    "currency": "USD",
    "country": "US",
    "sector": "Communication Services",
-   "bps": 690,
-   "price_date": "2026-12-22",
-   "return_pct": 21.27
+   "bps": 653,
+   "price_date": "2026-12-23",
+   "return_pct": 15.14
   },
   "DEZ": {
    "name": "DEUTZ AG",
    "currency": "EUR",
    "country": "DE",
    "sector": "Industrials",
-   "bps": 575,
-   "price_date": "2026-12-22",
-   "return_pct": 21.49
+   "bps": 589,
+   "price_date": "2026-12-23",
+   "return_pct": 25.0
   },
   "BEAN": {
    "name": "Belimo",
    "currency": "CHF",
    "country": "CH",
    "sector": "Industrials",
-   "bps": 374,
-   "price_date": "2026-12-22",
-   "return_pct": 5.94
+   "bps": 377,
+   "price_date": "2026-12-23",
+   "return_pct": 7.05
   },
   "CASH": {
    "name": "Cash",
@@ -446,45 +451,45 @@
    "country": "Cash",
    "sector": "Cash",
    "bps": 32,
-   "price_date": "2026-12-22"
+   "price_date": "2026-12-23"
   }
  },
  "exposure": {
   "sector": {
-   "MSCI World ETF": 4460,
-   "Financials": 3143,
-   "Industrials": 1258,
-   "Communication Services": 690,
-   "Information Technology": 417,
+   "MSCI World ETF": 4474,
+   "Financials": 3156,
+   "Industrials": 1278,
+   "Communication Services": 653,
+   "Information Technology": 409,
    "Cash": 32
   },
   "country": {
-   "Global": 4460,
-   "US": 3124,
-   "FR": 726,
-   "DE": 575,
-   "CH": 374,
-   "IT": 364,
-   "AT": 345,
+   "Global": 4474,
+   "US": 3090,
+   "FR": 721,
+   "DE": 589,
+   "CH": 377,
+   "IT": 367,
+   "AT": 352,
    "Cash": 32
   },
   "currency": {
-   "USD": 7584,
-   "EUR": 2010,
-   "CHF": 406
+   "USD": 7564,
+   "EUR": 2029,
+   "CHF": 409
   }
  },
  "contribution": {
   "since_start": {
-   "SWDA": 0.2562,
-   "NDAQ": 6.3984,
-   "RBI": -0.2908,
-   "NEX": -0.7396,
-   "FBK": -0.2238,
-   "VU": 0.3223,
-   "ASTS": 1.3113,
-   "DEZ": 1.1025,
-   "BEAN": 0.2275
+   "SWDA": 0.5988,
+   "NDAQ": 6.5406,
+   "RBI": -0.2002,
+   "NEX": -0.6956,
+   "FBK": -0.1769,
+   "VU": 0.2539,
+   "ASTS": 0.9335,
+   "DEZ": 1.2827,
+   "BEAN": 0.27
   },
   "months": {
    "2026-09": {
@@ -509,15 +514,15 @@
     "DEZ": 0.3229
    },
    "2026-12": {
-    "SWDA": 1.1618,
-    "NDAQ": 1.7438,
-    "RBI": 0.1489,
-    "NEX": -0.6214,
-    "FBK": -0.0123,
-    "VU": 0.5048,
-    "ASTS": 0.5625,
-    "DEZ": 0.7433,
-    "BEAN": 0.2193
+    "SWDA": 1.4921,
+    "NDAQ": 1.8808,
+    "RBI": 0.2363,
+    "NEX": -0.579,
+    "FBK": 0.0329,
+    "VU": 0.4388,
+    "ASTS": 0.1983,
+    "DEZ": 0.9169,
+    "BEAN": 0.2602
    }
   }
  },
@@ -529,7 +534,7 @@
   "price_date": "2026-09-14",
   "bps": 7578,
   "costs_chf": 39.89,
-  "return_pct": 1.1
+  "return_pct": 1.82
  },
  "trades": [
   {
@@ -545,7 +550,7 @@
    "costs_chf": 3.09,
    "etf_units": 0,
    "note": "Closing price of the day",
-   "return_pct": 31.93
+   "return_pct": 32.64
   },
   {
    "id": "T0003",
@@ -560,7 +565,7 @@
    "costs_chf": 4.83,
    "etf_units": 0,
    "note": "Closing price of the day",
-   "return_pct": -7.22
+   "return_pct": -4.97
   },
   {
    "id": "T0004",
@@ -575,7 +580,7 @@
    "costs_chf": 26.36,
    "etf_units": -34,
    "note": "Closing price of the day",
-   "return_pct": -18.08
+   "return_pct": -17.0
   },
   {
    "id": "T0005",
@@ -590,7 +595,7 @@
    "costs_chf": 18.33,
    "etf_units": -36,
    "note": "Closing price of the day",
-   "return_pct": -5.37
+   "return_pct": -4.25
   },
   {
    "id": "T0006",
@@ -605,7 +610,7 @@
    "costs_chf": 26.81,
    "etf_units": -35,
    "note": "Closing price of the day",
-   "return_pct": 7.69
+   "return_pct": 6.06
   },
   {
    "id": "T0007",
@@ -620,7 +625,7 @@
    "costs_chf": 4.58,
    "etf_units": -53,
    "note": "Closing price of the day",
-   "return_pct": 21.27
+   "return_pct": 15.14
   },
   {
    "id": "T0008",
@@ -635,7 +640,7 @@
    "costs_chf": 10.15,
    "etf_units": -44,
    "note": "Closing price of the day",
-   "return_pct": 21.49
+   "return_pct": 25.0
   },
   {
    "id": "T0009",
@@ -650,7 +655,7 @@
    "costs_chf": 10.47,
    "etf_units": -33,
    "note": "Closing price of the day",
-   "return_pct": 5.94
+   "return_pct": 7.05
   }
  ],
  "corrections": []
