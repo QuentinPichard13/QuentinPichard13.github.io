@@ -2,8 +2,13 @@ name: Update and publish the site
 
 on:
   schedule:
-    # Once a day, after the evening closes: Tuesday to Saturday, 05:30 UTC.
-    - cron: "30 5 * * 2-6"
+    # Once a day, after the evening closes, Tuesday to Saturday. GitHub can start a planned
+    # run hours late or drop it, so there are three attempts, and the later ones do nothing
+    # when the close is already there. All must stay after midnight UTC, because the
+    # calculation stops at the day before.
+    - cron: "17 0 * * 2-6"
+    - cron: "41 2 * * 2-6"
+    - cron: "23 5 * * 2-6"
   workflow_dispatch:
   push:
     branches: [main]
@@ -58,7 +63,14 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r pipeline/requirements.txt
-      - run: python pipeline/update.py register/trade_register.xlsx --out site/data
+      - name: Calculate the new close
+        run: |
+          last=$(tail -n 1 site/data/nav.csv | cut -d, -f1)
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$last" = "$(date -u -d yesterday +%F)" ]; then
+            echo "The close of $last is already published"
+            exit 0
+          fi
+          python pipeline/update.py register/trade_register.xlsx --out site/data
       - name: Commit the new close
         run: |
           git config user.name "github-actions[bot]"
